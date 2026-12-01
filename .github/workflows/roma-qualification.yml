@@ -21,6 +21,7 @@ env:
     examples/bundle/app.mjs
     examples/install/app.mjs
     examples/compile/app_host
+  TOMATO_BAZEL_REGISTRY: https://registry.tbzl.dev
   BAZEL_REGISTRY: https://bcr.bazel.build
 
 jobs:
@@ -72,6 +73,7 @@ jobs:
           release-token: ${{ steps.roma_read.outputs.token }}
           resolve-native-modules: 'true'
           registries: |
+            ${{ env.TOMATO_BAZEL_REGISTRY }}
             ${{ env.BAZEL_REGISTRY }}
           build-args: "//..."
           test-args: "//..."
@@ -150,6 +152,7 @@ jobs:
           printf 'BAZEL_OUTPUT_ROOT=%s\n' "$scratch" >> "$GITHUB_ENV"
           bazel --version
           bazel --nosystem_rc --nohome_rc --output_user_root="$scratch" build \
+            --registry="$TOMATO_BAZEL_REGISTRY" \
             --registry="$BAZEL_REGISTRY" \
             --remote_cache= --remote_executor= --jobs=4 \
             //...
@@ -159,6 +162,7 @@ jobs:
         shell: bash
         run: |
           bazel --nosystem_rc --nohome_rc --output_user_root="$BAZEL_OUTPUT_ROOT" test \
+            --registry="$TOMATO_BAZEL_REGISTRY" \
             --registry="$BAZEL_REGISTRY" \
             --remote_cache= --remote_executor= --jobs=4 \
             --test_output=errors //...
