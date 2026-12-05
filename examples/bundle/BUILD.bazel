@@ -26,6 +26,7 @@ bun_bundle(
     entry = "examples/bundle/index.ts",
     external = ["source-map-support"],
     format = "esm",
+    minify_whitespace = True,
     target = "node",
 )
 
