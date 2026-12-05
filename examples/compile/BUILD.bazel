@@ -22,6 +22,7 @@ bun_compile(
     out = "app_host",
     driver = ":compile_driver",
     entry = "examples/compile/main.ts",
+    minify_whitespace = True,
 )
 
 # Smoke test: the produced file is executable and runs.

@@ -284,6 +284,8 @@ def _driver_args(ctx, out, compile):
     args.add("--out", out.path)
     args.add("--format", ctx.attr.format if hasattr(ctx.attr, "format") else "esm")
     args.add("--target", ctx.attr.target)
+    if ctx.attr.minify_whitespace:
+        args.add("--minify-whitespace")
     for ext in ctx.attr.external:
         args.add("--external", ext)
     if compile:
@@ -331,6 +333,9 @@ def _native_build(ctx, out, compile, mnemonic, progress):
     args.add(ctx.attr.format if hasattr(ctx.attr, "format") else "esm")
     args.add(ctx.attr.target)
     args.add(srcs_list)
+    if ctx.attr.minify_whitespace:
+        args.add("--minify-whitespace")
+        args.add("--emit-dce-annotations")
     for ext in ctx.attr.external:
         args.add("--external")
         args.add(ext)
@@ -441,6 +446,10 @@ bun_bundle = rule(
                   "runtime `require`s that must stay external, e.g. " +
                   "`pg-native`, `@aws-sdk/*`, `encoding`, `source-map-support`.",
         ),
+        "minify_whitespace": attr.bool(
+            doc = "Minify output whitespace and omit generated source-path comments. " +
+                  "Preserves Bun's dead-code elimination annotations.",
+        ),
         "_native_driver": attr.label(
             default = "@rules_bun//bun/private:bun_build_native",
             executable = True,
@@ -533,6 +542,10 @@ bun_compile = rule(
                   "repeatable). NOTE: native `.node` addons are NOT embedded " +
                   "by `--compile` — list them here and provide the `.node` " +
                   "files at runtime alongside the produced binary.",
+        ),
+        "minify_whitespace": attr.bool(
+            doc = "Minify output whitespace and omit generated source-path comments. " +
+                  "Preserves Bun's dead-code elimination annotations.",
         ),
         "_native_driver": attr.label(
             default = "@rules_bun//bun/private:bun_build_native",

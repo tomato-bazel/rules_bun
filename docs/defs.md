@@ -49,7 +49,8 @@ MODULE.bazel).
 <pre>
 load("@rules_bun//bun:defs.bzl", "bun_bundle")
 
-bun_bundle(<a href="#bun_bundle-name">name</a>, <a href="#bun_bundle-srcs">srcs</a>, <a href="#bun_bundle-out">out</a>, <a href="#bun_bundle-driver">driver</a>, <a href="#bun_bundle-entry">entry</a>, <a href="#bun_bundle-external">external</a>, <a href="#bun_bundle-format">format</a>, <a href="#bun_bundle-node_modules">node_modules</a>, <a href="#bun_bundle-target">target</a>)
+bun_bundle(<a href="#bun_bundle-name">name</a>, <a href="#bun_bundle-srcs">srcs</a>, <a href="#bun_bundle-out">out</a>, <a href="#bun_bundle-driver">driver</a>, <a href="#bun_bundle-entry">entry</a>, <a href="#bun_bundle-external">external</a>, <a href="#bun_bundle-format">format</a>, <a href="#bun_bundle-minify_whitespace">minify_whitespace</a>, <a href="#bun_bundle-node_modules">node_modules</a>,
+           <a href="#bun_bundle-target">target</a>)
 </pre>
 
 Bundle a JS/TS entry into one file via the hermetic Bun toolchain. Either Bun-native (`node_modules` from `bun_deps.install`, no aspect_rules_js) or the legacy aspect `driver` js_binary path.
@@ -66,6 +67,7 @@ Bundle a JS/TS entry into one file via the hermetic Bun toolchain. Either Bun-na
 | <a id="bun_bundle-entry"></a>entry |  Path of the entry point relative to the workspace root (e.g. `packages/aion-cli/index.js`). On the native path this is the execroot-relative path; on the legacy path it is relative to the driver's `_main` runfiles root (same string in practice).   | String | required |  |
 | <a id="bun_bundle-external"></a>external |  Module names to exclude from the bundle (passed as `--external <name>`, repeatable). Use for native addons and runtime `require`s that must stay external, e.g. `pg-native`, `@aws-sdk/*`, `encoding`, `source-map-support`.   | List of strings | optional |  `[]`  |
 | <a id="bun_bundle-format"></a>format |  Bun `--format`. Defaults to `esm` so `import.meta` in deps stays valid under Node.   | String | optional |  `"esm"`  |
+| <a id="bun_bundle-minify_whitespace"></a>minify_whitespace |  Minify output whitespace and omit generated source-path comments. Preserves Bun's dead-code elimination annotations.   | Boolean | optional |  `False`  |
 | <a id="bun_bundle-node_modules"></a>node_modules |  Bun-native path. A `node_modules` closure (typically `@<name>//:node_modules` from a `bun_deps.install` tag). When set, `bun build` runs directly via the toolchain Bun (no js_binary driver, no aspect_rules_js): the closure is symlinked to the execroot root so Bun resolves the import graph by walking up from `entry`. Mutually exclusive with `driver`. Pair with `srcs` (the entry + local modules).   | <a href="https://bazel.build/concepts/labels">Label</a> | optional |  `None`  |
 | <a id="bun_bundle-target"></a>target |  Bun `--target`: the intended execution environment for the bundle. Defaults to `node`.   | String | optional |  `"node"`  |
 
@@ -77,7 +79,7 @@ Bundle a JS/TS entry into one file via the hermetic Bun toolchain. Either Bun-na
 <pre>
 load("@rules_bun//bun:defs.bzl", "bun_compile")
 
-bun_compile(<a href="#bun_compile-name">name</a>, <a href="#bun_compile-srcs">srcs</a>, <a href="#bun_compile-out">out</a>, <a href="#bun_compile-driver">driver</a>, <a href="#bun_compile-entry">entry</a>, <a href="#bun_compile-external">external</a>, <a href="#bun_compile-node_modules">node_modules</a>, <a href="#bun_compile-target">target</a>)
+bun_compile(<a href="#bun_compile-name">name</a>, <a href="#bun_compile-srcs">srcs</a>, <a href="#bun_compile-out">out</a>, <a href="#bun_compile-driver">driver</a>, <a href="#bun_compile-entry">entry</a>, <a href="#bun_compile-external">external</a>, <a href="#bun_compile-minify_whitespace">minify_whitespace</a>, <a href="#bun_compile-node_modules">node_modules</a>, <a href="#bun_compile-target">target</a>)
 </pre>
 
 Compile a JS/TS entry into a standalone native executable (Bun runtime + bundled JS) via `bun build --compile`. Either Bun-native (`node_modules`) or the legacy aspect `driver` path.
@@ -93,6 +95,7 @@ Compile a JS/TS entry into a standalone native executable (Bun runtime + bundled
 | <a id="bun_compile-driver"></a>driver |  LEGACY aspect_rules_js path. A `js_binary` whose entry point is `@rules_bun//bun:bun-build-driver` and whose `data` stages the build entry + its full linked node_modules closure. Mutually exclusive with `node_modules`; set exactly one.   | <a href="https://bazel.build/concepts/labels">Label</a> | optional |  `None`  |
 | <a id="bun_compile-entry"></a>entry |  Path of the entry point relative to the workspace root (e.g. `apps/studio-cli/index.js`).   | String | required |  |
 | <a id="bun_compile-external"></a>external |  Module names to keep external (`--external <name>`, repeatable). NOTE: native `.node` addons are NOT embedded by `--compile` — list them here and provide the `.node` files at runtime alongside the produced binary.   | List of strings | optional |  `[]`  |
+| <a id="bun_compile-minify_whitespace"></a>minify_whitespace |  Minify output whitespace and omit generated source-path comments. Preserves Bun's dead-code elimination annotations.   | Boolean | optional |  `False`  |
 | <a id="bun_compile-node_modules"></a>node_modules |  Bun-native path. A `node_modules` closure (typically `@<name>//:node_modules` from a `bun_deps.install` tag). When set, `bun build --compile` runs directly via the toolchain Bun (no js_binary driver, no aspect_rules_js). Mutually exclusive with `driver`. Pair with `srcs`.   | <a href="https://bazel.build/concepts/labels">Label</a> | optional |  `None`  |
 | <a id="bun_compile-target"></a>target |  Bun compile target triple. Empty (the default) compiles for the host platform. Cross-compile values: `bun-linux-x64`, `bun-linux-x64-modern`, `bun-linux-x64-baseline`, `bun-linux-arm64`, `bun-darwin-x64`, `bun-darwin-arm64`, `bun-windows-x64`, and the `*-musl` libc variants (e.g. `bun-linux-x64-musl`). A future enhancement could derive this from the Bazel `--platforms` via a transition; for v1 pass the string.   | String | optional |  `""`  |
 
