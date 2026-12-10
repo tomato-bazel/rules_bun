@@ -14,6 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  DO_NOT_TRACK: "1"
   ARTIFACTS: |
     docs/defs.md.generated
     docs/extensions.md.generated
