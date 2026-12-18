@@ -20,7 +20,7 @@
  * Args:
  *   --bun <path>        execroot-relative path to the Bun binary (toolchain)
  *   --entry <path>      entry point relative to the `_main` runfiles root
- *                       (e.g. packages/aion-cli/index.js)
+ *                       (e.g. packages/gnomon-cli/index.js)
  *   --out <path>        execroot-relative output path (bundle file, or the
  *                       standalone executable under --compile)
  *   --format <fmt>      Bun --format (esm|cjs|iife). Ignored under --compile.

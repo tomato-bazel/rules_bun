@@ -413,7 +413,7 @@ bun_bundle = rule(
         "entry": attr.string(
             mandatory = True,
             doc = "Path of the entry point relative to the workspace root " +
-                  "(e.g. `packages/aion-cli/index.js`). On the native path " +
+                  "(e.g. `packages/gnomon-cli/index.js`). On the native path " +
                   "this is the execroot-relative path; on the legacy path it " +
                   "is relative to the driver's `_main` runfiles root (same " +
                   "string in practice).",
