@@ -20,6 +20,7 @@ bun_bundle(
     out = "app.mjs",
     entry = "examples/install/index.ts",
     format = "esm",
+    minify_whitespace = True,
     node_modules = "@install_npm//:node_modules",
     target = "node",
 )

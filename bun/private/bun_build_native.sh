@@ -22,7 +22,7 @@
 #   $7  TARGET     bun --target (bundle: node|browser|bun; compile: triple/empty)
 #   $8  SRCS_LIST  newline-separated workspace-relative src paths (the entry +
 #                  any local modules); may be empty
-#   shift 8; "$@"  zero or more `--external <name>` pairs
+#   shift 8; "$@"  Bun flags for externals and optional whitespace minification
 set -euo pipefail
 
 BUN="$1"; ENTRY="$2"; OUT="$3"; NM_DIR="$4"; MODE="$5"; FORMAT="$6"; TARGET="$7"; SRCS_LIST="$8"
@@ -68,7 +68,7 @@ if [[ "$MODE" == "compile" ]]; then
 else
   args+=(--target "$TARGET" --format "$FORMAT")
 fi
-# Remaining argv is the already-formed `--external <name>` list.
+# Remaining argv is the already-formed optional Bun flags.
 args+=("$@")
 args+=(--outfile "$ABS_OUT")
 

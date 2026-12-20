@@ -29,6 +29,7 @@
  *                       bun-darwin-arm64, …) or empty for the host default.
  *   --external <name>   exclude a module from the bundle (repeatable)
  *   --compile           emit a standalone native executable instead of a bundle
+ *   --minify-whitespace  omit source-path comments and compact whitespace
  */
 import { spawnSync } from "node:child_process";
 import path from "node:path";
@@ -78,6 +79,9 @@ const compile = hasFlag("--compile");
 process.chdir(path.join(runfiles, "_main"));
 
 const buildArgs = ["build", `./${entry}`];
+if (hasFlag("--minify-whitespace")) {
+  buildArgs.push("--minify-whitespace", "--emit-dce-annotations");
+}
 if (compile) {
   // Standalone executable: Bun runtime + bundled JS in one file. `--target`
   // selects the Bun compile target triple; empty means the host platform.
