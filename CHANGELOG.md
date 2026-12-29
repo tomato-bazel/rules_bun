@@ -4,6 +4,13 @@ All notable changes to rules_bun. The format is loosely
 [Keep a Changelog](https://keepachangelog.com/) — version headers
 mirror the published bazel-registry entries.
 
+## 0.4.1 — pick the consumer's `node_modules`
+
+- `bun_bundle`, `bun_compile` and `bun_test` took the first path containing
+  `/node_modules/` as the link tree. With an aspect_rules_js closure that could
+  be the shared package store, and then every bare import failed. They now pick
+  the consumer's own `node_modules`. Only nested packages were affected.
+
 ## 0.4.0 — add bun_install (Bun-native node_modules; drop pnpm + aspect_rules_js)
 
 - New `bun_deps` module extension with an `install` tag — a Bun-native

@@ -1,3 +1,4 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_bun
 
 Bazel rules for [Bun](https://bun.sh/). Fetches the prebuilt Bun binary,
@@ -23,17 +24,17 @@ sandbox-escaping `bun run` runners, plus `bun build` bundling and
 
 ## Install
 
-Add the registry to your `.bazelrc`:
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
 
 ```
-common --registry=https://registry.fastverk.com/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 ```
 
-In your `MODULE.bazel`:
+Then in `MODULE.bazel`:
 
-```python
-bazel_dep(name = "rules_bun", version = "0.4.0")
+```starlark
+bazel_dep(name = "rules_bun", version = "0.4.1")
 
 bun = use_extension("@rules_bun//bun:extensions.bzl", "bun")
 use_repo(bun, "bun")
