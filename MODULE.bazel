@@ -23,8 +23,8 @@ bazel_dep(name = "rules_shell", version = "0.6.1")
 # declare the driver js_binary, so it's a regular (non-dev) bazel_dep.
 bazel_dep(name = "aspect_rules_js", version = "3.1.2")
 
-# Dev-only: only loaded by docs/BUILD.bazel.
-bazel_dep(name = "stardoc", version = "0.7.2", dev_dependency = True)
+# Dev-only: generates README.md and docs/.
+bazel_dep(name = "rules_readme", version = "0.0.5", dev_dependency = True)
 
 # Dev-only end-to-end smoke: a tiny pnpm workspace exercising `bun_bundle`
 # (with an npm dep, a local module, and an `external`) and a host `bun_compile`.
